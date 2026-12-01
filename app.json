@@ -3,7 +3,7 @@
     "name": "Mandirpedia",
     "slug": "mandirpedia",
     "scheme": "mandirpedia",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -19,6 +19,7 @@
     },
     "android": {
       "package": "com.mandirpedia",
+      "versionCode": 4,
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.mandirpedia",
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",

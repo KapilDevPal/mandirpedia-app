@@ -9,7 +9,7 @@ import { categories, categoryLabel, collection, contentCounts, deityIdsWithEntri
 import { deityArtwork } from '@/content/deityImages';
 import { useT } from '@/i18n';
 import { useStore } from '@/state/store';
-import { artworkPalette as A, spacing, TOUCH, usePalette } from '@/theme';
+import { artworkPalette as A, radius, spacing, TOUCH, usePalette } from '@/theme';
 
 /** Featured first, as requested, then every other deity in the collection. */
 const PRIORITY = ['shiva', 'hanuman', 'ganesha', 'durga', 'lakshmi'];
@@ -64,7 +64,7 @@ export default function ExploreScreen() {
   const hero = featured ? (
     <DeityArt deityId={featured} scrim="full" placeholderScale={1.8} placeholderPosition="upper" style={{ width: '100%', height: heroHeight }}>
       <Column style={{ flex: 1, paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.xxl, justifyContent: 'space-between' }}>
-        <AppText palette={A} variant="overline" style={{ color: '#FFFFFF' }}>
+        <AppText palette={A} variant="overline" style={{ color: A.accent }}>
           {t('appName')}
         </AppText>
         <View style={{ gap: spacing.sm }}>
@@ -81,7 +81,7 @@ export default function ExploreScreen() {
             icon="arrow-forward"
             iconAfter
             onPress={() => router.push(`/deity/${featured}`)}
-            style={{ alignSelf: 'flex-start', marginTop: spacing.md, borderColor: '#FFFFFF' }}
+            style={{ alignSelf: 'flex-start', marginTop: spacing.md, borderColor: A.accent }}
           />
         </View>
       </Column>
@@ -92,6 +92,22 @@ export default function ExploreScreen() {
     <>
       <Screen fullBleedHeader={hero} padded>
         <UpdateBanner />
+        <Card tone="accent" onPress={() => router.push('/book-puja')} accessibilityLabel={t('bookPuja')} style={{ marginTop: spacing.lg, backgroundColor: p.accentSoft }}>
+          <Row gap={spacing.md}>
+            <View style={{ width: 44, height: 44, borderRadius: radius.pill, backgroundColor: p.accent, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name="flame" size={22} color={p.onAccent} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <AppText variant="subheading" weight="bold">
+                {t('bookPuja')}
+              </AppText>
+              <AppText variant="caption" tone="muted">
+                {t('bookPujaCta')}
+              </AppText>
+            </View>
+            <Ionicons name="logo-whatsapp" size={22} color={p.accent} />
+          </Row>
+        </Card>
         {/* What this person uses most (on-device counts only). */}
         <MostUsed />
 
@@ -125,7 +141,9 @@ export default function ExploreScreen() {
                 backgroundColor: pressed ? p.surfaceAlt : 'transparent',
               })}
             >
-              <Ionicons name={item.icon} size={20} color={p.text} />
+              <View style={{ width: 40, height: 40, borderRadius: radius.pill, backgroundColor: p.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
+                <Ionicons name={item.icon} size={20} color={p.accent} />
+              </View>
               <View style={{ flex: 1, paddingVertical: spacing.sm }}>
                 <AppText variant="subheading" weight="bold">
                   {item.label}
@@ -137,11 +155,11 @@ export default function ExploreScreen() {
                 )}
               </View>
               {item.count !== undefined && (
-                <AppText variant="heading" weight="bold">
+                <AppText variant="heading" weight="bold" tone="accent">
                   {item.count}
                 </AppText>
               )}
-              <Ionicons name="arrow-forward" size={18} color={p.text} />
+              <Ionicons name="chevron-forward" size={18} color={p.gold} />
             </Pressable>
           ))}
         </View>
@@ -156,8 +174,8 @@ export default function ExploreScreen() {
         {/* Favourites */}
         <SectionTitle action={favEntries.length > 3 ? <TextLink label={t('seeAll')} onPress={() => router.push('/favourites')} /> : undefined}>{t('favourites')}</SectionTitle>
         {favEntries.length === 0 ? (
-          <Row style={{ alignItems: 'flex-start', borderWidth: 1, borderColor: p.border, padding: spacing.lg }}>
-            <Ionicons name="heart-outline" size={18} color={p.text} style={{ marginTop: 3 }} />
+          <Row style={{ alignItems: 'flex-start', borderWidth: 1, borderColor: p.border, borderRadius: radius.lg, backgroundColor: p.surfaceAlt, padding: spacing.lg }}>
+            <Ionicons name="heart-outline" size={18} color={p.accent} style={{ marginTop: 3 }} />
             <AppText variant="small" tone="muted" style={{ flex: 1 }}>
               {t('noFavourites')}
             </AppText>
@@ -175,10 +193,10 @@ export default function ExploreScreen() {
             </AppText>
           )}
           <Row gap={6}>
-            <AppText variant="label" weight="bold">
+            <AppText variant="label" weight="bold" tone="accent">
               {t('learnMore')}
             </AppText>
-            <Ionicons name="arrow-forward" size={14} color={p.text} />
+            <Ionicons name="arrow-forward" size={14} color={p.accent} />
           </Row>
         </Card>
         <View style={{ height: StyleSheet.hairlineWidth }} />

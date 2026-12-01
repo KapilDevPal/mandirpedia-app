@@ -13,7 +13,7 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
-import { fonts, MAX_CONTENT_WIDTH, spacing, TOUCH, TRACKING, usePalette, type Palette } from '@/theme';
+import { fonts, MAX_CONTENT_WIDTH, radius, spacing, TOUCH, TRACKING, usePalette, type Palette } from '@/theme';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -124,13 +124,15 @@ export interface CardProps extends Omit<PressableProps, 'style' | 'children'> {
   tone?: 'surface' | 'alt' | 'accent';
 }
 
-/** Sharp rectangle with a 1px border. */
+/** Rounded surface with a soft gold border. */
 export function Card({ children, style, onPress, tone = 'surface', ...rest }: CardProps) {
   const p = usePalette();
   const base: ViewStyle = {
     backgroundColor: tone === 'surface' ? p.surface : p.surfaceAlt,
-    borderWidth: 1,
+    borderWidth: tone === 'accent' ? 1.5 : 1,
     borderColor: tone === 'accent' ? p.borderStrong : p.border,
+    borderRadius: radius.lg,
+    borderCurve: 'continuous',
     padding: spacing.lg,
   };
   if (!onPress) return <View style={[base, style]}>{children}</View>;
@@ -147,11 +149,15 @@ export function Card({ children, style, onPress, tone = 'surface', ...rest }: Ca
 }
 
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
+  const p = usePalette();
   return (
     <Row style={{ justifyContent: 'space-between', marginTop: spacing.xxl, marginBottom: spacing.lg }}>
-      <AppText variant="overline" accessibilityRole="header" style={{ flexShrink: 1 }}>
-        {children}
-      </AppText>
+      <Row gap={spacing.sm} style={{ flexShrink: 1 }}>
+        <View style={{ width: 4, alignSelf: 'stretch', minHeight: 16, borderRadius: 2, backgroundColor: p.gold }} />
+        <AppText variant="overline" accessibilityRole="header" style={{ flexShrink: 1 }}>
+          {children}
+        </AppText>
+      </Row>
       {action}
     </Row>
   );
@@ -163,8 +169,10 @@ export function TextLink({ label, onPress }: { label: string; onPress: () => voi
   return (
     <Pressable onPress={onPress} accessibilityRole="link" hitSlop={10} style={({ pressed }) => ({ minHeight: TOUCH, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
       <Row gap={6}>
-        <AppText variant="label">{label}</AppText>
-        <Ionicons name="arrow-forward" size={14} color={p.text} />
+        <AppText variant="label" tone="accent">
+          {label}
+        </AppText>
+        <Ionicons name="arrow-forward" size={14} color={p.accent} />
       </Row>
     </Pressable>
   );
@@ -197,10 +205,11 @@ export function Chip({
       style={({ pressed }) => [
         {
           minHeight: 40,
-          paddingHorizontal: spacing.md + 2,
+          paddingHorizontal: spacing.md + 4,
+          borderRadius: radius.pill,
           borderWidth: 1,
-          borderColor: selected ? p.borderStrong : p.border,
-          backgroundColor: selected ? p.accent : 'transparent',
+          borderColor: selected ? p.accent : p.border,
+          backgroundColor: selected ? p.accent : p.surface,
           flexDirection: 'row',
           alignItems: 'center',
           gap: 6,
@@ -254,7 +263,8 @@ export function Button({
           minHeight: TOUCH + 4,
           paddingHorizontal: spacing.xl,
           backgroundColor: filled ? p.accent : pressed ? p.surfaceAlt : 'transparent',
-          borderWidth: kind === 'ghost' ? 0 : 1,
+          borderRadius: radius.pill,
+          borderWidth: kind === 'ghost' ? 0 : 1.5,
           borderColor: filled || kind === 'secondary' || kind === 'danger' ? p.borderStrong : p.border,
           flexDirection: 'row',
           alignItems: 'center',
@@ -308,7 +318,7 @@ export function IconButton({
         opacity: disabled ? 0.3 : pressed ? 0.6 : 1,
       })}
     >
-      <Ionicons name={icon} size={size} color={color ?? p.text} />
+      <Ionicons name={icon} size={size} color={color ?? (active ? p.accent : p.text)} />
     </Pressable>
   );
 }
@@ -352,13 +362,16 @@ export function Notice({
           flexDirection: 'row',
           gap: spacing.md,
           padding: spacing.md,
+          borderRadius: radius.md,
+          borderCurve: 'continuous',
           borderWidth: 1,
           borderColor: tone === 'warning' ? p.borderStrong : p.border,
+          backgroundColor: p.surfaceAlt,
         },
         style,
       ]}
     >
-      <Ionicons name={tone === 'warning' ? 'warning-outline' : icon} size={18} color={tone === 'warning' ? p.text : p.textMuted} style={{ marginTop: 2 }} />
+      <Ionicons name={tone === 'warning' ? 'warning-outline' : icon} size={18} color={tone === 'warning' ? p.accent : p.gold} style={{ marginTop: 2 }} />
       <View style={{ flex: 1 }}>
         {typeof children === 'string' ? (
           <AppText variant="small" tone="muted">
@@ -376,7 +389,9 @@ export function EmptyState({ icon, title, body, action }: { icon: IconName; titl
   const p = usePalette();
   return (
     <View style={{ alignItems: 'center', paddingVertical: spacing.xxxl, paddingHorizontal: spacing.lg, gap: spacing.sm, backgroundColor: p.background }}>
-      <Ionicons name={icon} size={36} color={p.textMuted} />
+      <View style={{ width: 72, height: 72, borderRadius: radius.pill, backgroundColor: p.accentSoft, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.xs }}>
+        <Ionicons name={icon} size={34} color={p.accent} />
+      </View>
       <AppText variant="subheading" center>
         {title}
       </AppText>

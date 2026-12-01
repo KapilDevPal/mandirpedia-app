@@ -6,7 +6,7 @@ import { useT } from '@/i18n';
 import { useAppUpdates } from '@/services/updates';
 import { useStore } from '@/state/store';
 import { topUsage } from '@/state/usage';
-import { spacing, TOUCH, usePalette } from '@/theme';
+import { radius, spacing, TOUCH, usePalette } from '@/theme';
 import { iconForCategory } from './content';
 import { Emblem } from './Emblem';
 import { EmblemArt, hasEmblemArt } from './EmblemArt';
@@ -64,6 +64,8 @@ export function MostUsed() {
               padding: spacing.md,
               borderWidth: 1,
               borderColor: pressed ? p.borderStrong : p.border,
+              borderRadius: radius.lg,
+              borderCurve: 'continuous',
               backgroundColor: pressed ? p.surfaceAlt : p.surface,
               justifyContent: 'space-between',
             })}
@@ -75,12 +77,12 @@ export function MostUsed() {
                 </View>
               ) : d.emblem ? (
                 <View style={{ width: 32, height: 32 }}>
-                  <Emblem shapes={d.emblem} fg={p.text} bg={p.surface} strokeWidth={3} />
+                  <Emblem shapes={d.emblem} fg={p.accent} bg={p.surface} strokeWidth={3} />
                 </View>
               ) : (
-                <Ionicons name={d.icon} size={22} color={p.text} />
+                <Ionicons name={d.icon} size={22} color={p.accent} />
               )}
-              <Ionicons name="arrow-forward" size={16} color={p.text} />
+              <Ionicons name="arrow-forward" size={16} color={p.gold} />
             </Row>
             <View style={{ marginTop: spacing.sm }}>
               <AppText variant="subheading" weight="bold" numberOfLines={2}>
@@ -104,9 +106,9 @@ export function UpdateBanner() {
   const { status, restart, dismissed, dismiss } = useAppUpdates();
   if (status !== 'ready' || dismissed) return null;
   return (
-    <View style={{ marginTop: spacing.lg, padding: spacing.md, borderWidth: 1, borderColor: p.borderStrong, gap: spacing.sm }} accessibilityLiveRegion="polite">
+    <View style={{ marginTop: spacing.lg, padding: spacing.md, borderWidth: 1, borderColor: p.borderStrong, borderRadius: radius.lg, backgroundColor: p.surfaceAlt, gap: spacing.sm }} accessibilityLiveRegion="polite">
       <Row style={{ alignItems: 'flex-start' }}>
-        <Ionicons name="cloud-download-outline" size={20} color={p.text} style={{ marginTop: 2 }} />
+        <Ionicons name="cloud-download-outline" size={20} color={p.accent} style={{ marginTop: 2 }} />
         <AppText variant="small" style={{ flex: 1 }}>
           {t('updateReady')}
         </AppText>

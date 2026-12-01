@@ -7,6 +7,7 @@ import { AppText, Button, Card, IconButton, Notice, Row, Screen, Segmented, Sect
 import { entries, getRecitation, isRecitationCategory } from '@/content';
 import { useT, type StringKey } from '@/i18n';
 import { openStoreReview } from '@/services/review';
+import { shareApp } from '@/services/share';
 import { useAppUpdates } from '@/services/updates';
 import { FONT_LIMITS, useStore, type ThemeSetting } from '@/state/store';
 import { radius, spacing, usePalette } from '@/theme';
@@ -18,7 +19,7 @@ const previewLine = previewEntry?.lines?.find(isVerse);
 
 export default function SettingsScreen() {
   const p = usePalette();
-  const { t, tOpt } = useT();
+  const { t, tOpt, lang } = useT();
   const settings = useStore((s) => s.settings);
   const updates = useAppUpdates();
   const busy = updates.status === 'checking' || updates.status === 'downloading';
@@ -120,6 +121,13 @@ export default function SettingsScreen() {
           </View>
         )}
       </Card>
+
+      <SectionTitle>{t('shareApp')}</SectionTitle>
+      <AppText variant="small" tone="muted" style={{ marginBottom: spacing.md }}>
+        {t('shareAppNote')}
+      </AppText>
+      <Button icon="share-social" label={t('shareApp')} onPress={() => shareApp(lang)} />
+      <Button kind="secondary" icon="logo-whatsapp" label={t('bookPuja')} onPress={() => router.push('/book-puja')} style={{ marginTop: spacing.md }} />
 
       <SectionTitle>{t('rateApp')}</SectionTitle>
       <AppText variant="small" tone="muted" style={{ marginBottom: spacing.md }}>

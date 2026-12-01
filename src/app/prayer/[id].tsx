@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Collapsible, LocalizedText, RecitationBody } from '@/components/content';
 import { KeepAwake } from '@/components/KeepAwake';
 import { maybeRequestReview } from '@/services/review';
+import { shareEntry } from '@/services/share';
 import { AppText, Button, Chip, Column, EmptyState, IconButton, Ionicons, Notice, Row } from '@/components/ui';
 import {
   categoryLabel,
@@ -244,6 +245,7 @@ function Reader({ entryId }: { entryId: string }) {
           title,
           headerRight: () => (
             <Row gap={0}>
+              <IconButton icon="share-social-outline" color={p.accent} label={t('share')} onPress={() => shareEntry(lang, title)} />
               <IconButton icon={bookmark ? 'bookmark' : 'bookmark-outline'} active={!!bookmark} label={bookmark ? t('removeBookmark') : t('bookmark')} onPress={onBookmarkPress} />
               <IconButton icon={isFav ? 'heart' : 'heart-outline'} active={isFav} label={isFav ? t('unfavourite') : t('favourite')} onPress={() => toggleFavourite(entryId)} />
             </Row>

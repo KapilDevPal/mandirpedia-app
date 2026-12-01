@@ -23,26 +23,43 @@ export interface MandirDeity {
   short: L;
   /** Halo colour behind the chitra. */
   glow: string;
-  /** Right-side offering button (a traditional offering to this deity). */
-  offering: { label: L; icon: MCIName };
+  /** Right-side offering button (a traditional offering to this deity), drawn in colour as `art`. */
+  offering: { label: L; icon: MCIName; art: OfferingArt };
 }
 
+/** Colour drawings in src/components/mandir/pujaArt.tsx. */
+export type OfferingArt =
+  | 'belpatra'
+  | 'sindoor'
+  | 'modak'
+  | 'chunari'
+  | 'lotus'
+  | 'makhan'
+  | 'bhog'
+  | 'tulsi'
+  | 'yellowFlowers'
+  | 'hibiscus'
+  | 'lota'
+  | 'panakam'
+  | 'mustardOil'
+  | 'coolBhog';
+
 const ALL: MandirDeity[] = [
-  { id: 'shiva', short: { hi: 'शिव जी', en: 'Shiva' }, glow: '#CFE8FF', offering: { label: { hi: 'बेलपत्र', en: 'Bel Patra' }, icon: 'leaf' } },
-  { id: 'hanuman', short: { hi: 'हनुमान जी', en: 'Hanuman' }, glow: '#FFC48A', offering: { label: { hi: 'सिंदूर', en: 'Sindoor' }, icon: 'bottle-tonic' } },
-  { id: 'ganesha', short: { hi: 'गणेश जी', en: 'Ganesha' }, glow: '#FFD27A', offering: { label: { hi: 'मोदक', en: 'Modak' }, icon: 'candy' } },
-  { id: 'durga', short: { hi: 'माँ दुर्गा', en: 'Durga' }, glow: '#FFB0A0', offering: { label: { hi: 'चुनरी', en: 'Chunari' }, icon: 'hanger' } },
-  { id: 'lakshmi', short: { hi: 'माँ लक्ष्मी', en: 'Lakshmi' }, glow: '#FFC8D8', offering: { label: { hi: 'कमल', en: 'Lotus' }, icon: 'flower-tulip' } },
-  { id: 'krishna', short: { hi: 'श्रीकृष्ण', en: 'Krishna' }, glow: '#BFD8FF', offering: { label: { hi: 'माखन मिश्री', en: 'Makhan' }, icon: 'bowl' } },
-  { id: 'rama', short: { hi: 'श्रीराम', en: 'Rama' }, glow: '#FFD9A0', offering: { label: { hi: 'भोग', en: 'Bhog' }, icon: 'pot-steam' } },
-  { id: 'vishnu', short: { hi: 'विष्णु जी', en: 'Vishnu' }, glow: '#C8E0FF', offering: { label: { hi: 'तुलसी दल', en: 'Tulsi' }, icon: 'leaf' } },
-  { id: 'saraswati', short: { hi: 'माँ सरस्वती', en: 'Saraswati' }, glow: '#FFF3B0', offering: { label: { hi: 'पीले पुष्प', en: 'Yellow Flowers' }, icon: 'flower-pollen' } },
-  { id: 'kali', short: { hi: 'माँ काली', en: 'Kali' }, glow: '#FF9C8A', offering: { label: { hi: 'गुड़हल', en: 'Hibiscus' }, icon: 'flower-poppy' } },
-  { id: 'surya', short: { hi: 'सूर्य देव', en: 'Surya' }, glow: '#FFE08A', offering: { label: { hi: 'अर्घ्य', en: 'Arghya' }, icon: 'water' } },
-  { id: 'narasimha', short: { hi: 'नृसिंह', en: 'Narasimha' }, glow: '#FFC48A', offering: { label: { hi: 'पानक', en: 'Panakam' }, icon: 'cup' } },
-  { id: 'bhairava', short: { hi: 'भैरव जी', en: 'Bhairava' }, glow: '#FFB070', offering: { label: { hi: 'सरसों तेल', en: 'Mustard Oil' }, icon: 'oil' } },
-  { id: 'tulsi', short: { hi: 'तुलसी माता', en: 'Tulsi Mata' }, glow: '#D8F5C0', offering: { label: { hi: 'जल', en: 'Water' }, icon: 'watering-can' } },
-  { id: 'shitala', short: { hi: 'शीतला माता', en: 'Shitala Mata' }, glow: '#D0F0FF', offering: { label: { hi: 'शीतल भोग', en: 'Cool Bhog' }, icon: 'bowl-mix' } },
+  { id: 'shiva', short: { hi: 'शिव जी', en: 'Shiva' }, glow: '#CFE8FF', offering: { label: { hi: 'बेलपत्र', en: 'Bel Patra' }, icon: 'leaf', art: 'belpatra' } },
+  { id: 'hanuman', short: { hi: 'हनुमान जी', en: 'Hanuman' }, glow: '#FFC48A', offering: { label: { hi: 'सिंदूर', en: 'Sindoor' }, icon: 'bottle-tonic', art: 'sindoor' } },
+  { id: 'ganesha', short: { hi: 'गणेश जी', en: 'Ganesha' }, glow: '#FFD27A', offering: { label: { hi: 'मोदक', en: 'Modak' }, icon: 'candy', art: 'modak' } },
+  { id: 'durga', short: { hi: 'माँ दुर्गा', en: 'Durga' }, glow: '#FFB0A0', offering: { label: { hi: 'चुनरी', en: 'Chunari' }, icon: 'hanger', art: 'chunari' } },
+  { id: 'lakshmi', short: { hi: 'माँ लक्ष्मी', en: 'Lakshmi' }, glow: '#FFC8D8', offering: { label: { hi: 'कमल', en: 'Lotus' }, icon: 'flower-tulip', art: 'lotus' } },
+  { id: 'krishna', short: { hi: 'श्रीकृष्ण', en: 'Krishna' }, glow: '#BFD8FF', offering: { label: { hi: 'माखन मिश्री', en: 'Makhan' }, icon: 'bowl', art: 'makhan' } },
+  { id: 'rama', short: { hi: 'श्रीराम', en: 'Rama' }, glow: '#FFD9A0', offering: { label: { hi: 'भोग', en: 'Bhog' }, icon: 'pot-steam', art: 'bhog' } },
+  { id: 'vishnu', short: { hi: 'विष्णु जी', en: 'Vishnu' }, glow: '#C8E0FF', offering: { label: { hi: 'तुलसी दल', en: 'Tulsi' }, icon: 'leaf', art: 'tulsi' } },
+  { id: 'saraswati', short: { hi: 'माँ सरस्वती', en: 'Saraswati' }, glow: '#FFF3B0', offering: { label: { hi: 'पीले पुष्प', en: 'Yellow Flowers' }, icon: 'flower-pollen', art: 'yellowFlowers' } },
+  { id: 'kali', short: { hi: 'माँ काली', en: 'Kali' }, glow: '#FF9C8A', offering: { label: { hi: 'गुड़हल', en: 'Hibiscus' }, icon: 'flower-poppy', art: 'hibiscus' } },
+  { id: 'surya', short: { hi: 'सूर्य देव', en: 'Surya' }, glow: '#FFE08A', offering: { label: { hi: 'अर्घ्य', en: 'Arghya' }, icon: 'water', art: 'lota' } },
+  { id: 'narasimha', short: { hi: 'नृसिंह', en: 'Narasimha' }, glow: '#FFC48A', offering: { label: { hi: 'पानक', en: 'Panakam' }, icon: 'cup', art: 'panakam' } },
+  { id: 'bhairava', short: { hi: 'भैरव जी', en: 'Bhairava' }, glow: '#FFB070', offering: { label: { hi: 'सरसों तेल', en: 'Mustard Oil' }, icon: 'oil', art: 'mustardOil' } },
+  { id: 'tulsi', short: { hi: 'तुलसी माता', en: 'Tulsi Mata' }, glow: '#D8F5C0', offering: { label: { hi: 'जल', en: 'Water' }, icon: 'watering-can', art: 'lota' } },
+  { id: 'shitala', short: { hi: 'शीतला माता', en: 'Shitala Mata' }, glow: '#D0F0FF', offering: { label: { hi: 'शीतल भोग', en: 'Cool Bhog' }, icon: 'bowl-mix', art: 'coolBhog' } },
 ];
 
 /** Swipe pages of the temple, in this order. */

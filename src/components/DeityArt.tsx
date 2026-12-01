@@ -8,14 +8,14 @@ import { Emblem } from './Emblem';
 import { EmblemArt, hasEmblemArt } from './EmblemArt';
 import { deitiesById, deityLabel, loc } from '@/content';
 import { useT } from '@/i18n';
-import { artworkPalette as A, fonts, spacing } from '@/theme';
+import { artworkPalette as A, fonts, radius, spacing } from '@/theme';
 import { AppText, Ionicons } from './ui';
 
 /** Extra height given to the image so `focusY` can shift the crop vertically. */
 const OVERSCAN = 0.25;
 
 /**
- * Full-bleed grayscale deity artwork with a dark scrim. When no licensed photograph is
+ * Full-bleed colour deity artwork with a sandalwood scrim. When no licensed photograph is
  * bundled (or it fails to load), shows the deity's original full-colour emblem
  * (src/content/emblemArt.ts), else the line emblem (src/content/emblems.ts), else the
  * name in Devanagari.
@@ -45,7 +45,7 @@ export function DeityArt({
   const focusY = Math.min(1, Math.max(0, art?.focusY ?? 0.35));
 
   return (
-    <View style={[{ backgroundColor: '#000000', overflow: 'hidden' }, style]}>
+    <View style={[{ backgroundColor: A.background, overflow: 'hidden' }, style]}>
       {showImage ? (
         <Image
           source={art.source}
@@ -59,21 +59,19 @@ export function DeityArt({
             width: '100%',
             top: `${-OVERSCAN * 100 * focusY}%`,
             height: `${100 + OVERSCAN * 100}%`,
-            // Photos are shown in grayscale to match the monochrome UI; illustrations keep their colour.
-            filter: illustration ? undefined : 'grayscale(1)',
           }}
         />
       ) : (
         <Placeholder deityId={deityId} name={hiName} scale={placeholderScale} position={placeholderPosition} />
       )}
-      {/* Photos need darkening for legible captions; the emblem already sits on black, so keep its colour. */}
-      {scrim === 'full' && showImage && !illustration && <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.35)' }]} />}
+      {/* Photos need darkening for legible captions; the emblem already sits on a dark ground, so keep its colour. */}
+      {scrim === 'full' && showImage && !illustration && <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(26,11,4,0.35)' }]} />}
       {/* Light illustrations: a soft top fade keeps the white header text legible. */}
       {scrim === 'full' && showImage && illustration && (
-        <LinearGradient colors={['rgba(0,0,0,0.55)', 'rgba(0,0,0,0)']} locations={[0, 0.18]} style={StyleSheet.absoluteFill} pointerEvents="none" />
+        <LinearGradient colors={['rgba(26,11,4,0.55)', 'rgba(26,11,4,0)']} locations={[0, 0.18]} style={StyleSheet.absoluteFill} pointerEvents="none" />
       )}
       <LinearGradient
-        colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.55)', 'rgba(0,0,0,0.92)']}
+        colors={['rgba(26,11,4,0)', 'rgba(26,11,4,0.55)', 'rgba(26,11,4,0.92)']}
         locations={showImage && !illustration ? [0.35, 0.68, 1] : [0.6, 0.8, 1]}
         style={StyleSheet.absoluteFill}
         pointerEvents="none"
@@ -94,14 +92,14 @@ function Placeholder({ deityId, name, scale, position }: { deityId: string; name
       importantForAccessibility="no-hide-descendants"
     >
       {/* Thin inner frame on cards, echoing a mounted print. */}
-      {!upper && <View style={[StyleSheet.absoluteFill, { margin: 10 * scale, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.22)' }]} />}
+      {!upper && <View style={[StyleSheet.absoluteFill, { margin: 10 * scale, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(245,181,61,0.35)' }]} />}
       {hasEmblemArt(deityId) ? (
         <View style={{ width: upper ? '46%' : '62%', maxWidth: 280, aspectRatio: 1 }}>
           <EmblemArt deityId={deityId} />
         </View>
       ) : shapes ? (
         <View style={{ width: upper ? '46%' : '62%', maxWidth: 280, aspectRatio: 1 }}>
-          <Emblem shapes={shapes} fg="#FFFFFF" bg="#000000" opacity={upper ? 0.75 : 0.9} />
+          <Emblem shapes={shapes} fg={A.accent} bg={A.background} opacity={upper ? 0.75 : 0.9} />
         </View>
       ) : (
         // Deities added to the dataset without an emblem: their name in large Devanagari.
@@ -136,13 +134,13 @@ export function DeityCard({ deityId, width, compact }: { deityId: string; width:
       <DeityArt
         deityId={deityId}
         placeholderScale={compact ? 0.75 : 0.9}
-        style={{ width: '100%', aspectRatio: 3 / 4, borderWidth: 1, borderColor: pressed ? '#FFFFFF' : '#333333' }}
+        style={{ width: '100%', aspectRatio: 3 / 4, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1.5, borderColor: pressed ? A.accent : A.gold }}
       >
         <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: spacing.md, flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm }}>
-          <AppText palette={A} variant="subheading" weight="bold" numberOfLines={3} style={{ flex: 1, color: '#FFFFFF' }}>
+          <AppText palette={A} variant="subheading" weight="bold" numberOfLines={3} style={{ flex: 1 }}>
             {name}
           </AppText>
-          <Ionicons name="arrow-forward" size={18} color="#FFFFFF" style={{ marginBottom: 4 }} />
+          <Ionicons name="arrow-forward" size={18} color={A.accent} style={{ marginBottom: 4 }} />
         </View>
       </DeityArt>
     </Pressable>

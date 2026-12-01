@@ -6,7 +6,7 @@ import { fonts } from '@/theme';
 import { tapHaptic } from './haptic';
 import type { Rect } from './templeLayout';
 
-/** Saffron round temple button: gold rim, gradient face, label chip, press spring and active pulse. */
+/** Round temple button: gold rim, ivory brass-plate face holding colour artwork, label chip, press spring and active pulse. */
 export function RoundAction({
   icon,
   label,
@@ -94,12 +94,12 @@ export function RoundAction({
         >
           <LinearGradient colors={['#FFE7A3', '#C99331', '#8E6418']} style={{ flex: 1, borderRadius: size / 2, padding: 2.5 }}>
             <LinearGradient
-              colors={active ? ['#FFC266', '#FF7A2E', '#D9461C'] : ['#FFA35C', '#F0662F', '#C8401B']}
+              colors={active ? ['#FFF4C2', '#FFD27A', '#F5A623'] : ['#FFFDF5', '#FBEBC8', '#EBC57C']}
               start={{ x: 0.2, y: 0 }}
               end={{ x: 0.8, y: 1 }}
               style={{ flex: 1, borderRadius: size / 2, alignItems: 'center', justifyContent: 'center' }}
             >
-              <View style={{ position: 'absolute', top: 3, width: size * 0.55, height: size * 0.22, borderRadius: size, backgroundColor: 'rgba(255,255,255,0.22)' }} />
+              <View style={{ position: 'absolute', top: 3, width: size * 0.55, height: size * 0.22, borderRadius: size, backgroundColor: 'rgba(255,255,255,0.45)' }} />
               {icon}
             </LinearGradient>
           </LinearGradient>

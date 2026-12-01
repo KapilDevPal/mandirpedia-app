@@ -9,7 +9,7 @@ import { categoryLabel, categories, collection, loc, type RitualExplanation } fr
 import { learnArt } from '@/content/learnArt';
 import { useT } from '@/i18n';
 import { useStore } from '@/state/store';
-import { artworkPalette as A, spacing, usePalette } from '@/theme';
+import { artworkPalette as A, radius, spacing, usePalette } from '@/theme';
 
 /** Where each ritual explanation can lead inside the app, if anywhere. */
 const ritualLinks: Record<string, { category?: string; jap?: boolean }> = {
@@ -48,13 +48,13 @@ export default function LearnScreen() {
           <Column>
             <Row gap={spacing.lg} style={{ alignItems: 'center' }}>
               <View style={{ flex: 1, gap: spacing.sm }}>
-                <AppText palette={A} variant="overline" style={{ color: '#FFFFFF' }}>
+                <AppText palette={A} variant="overline" style={{ color: A.accent }}>
                   {t('learnKicker')}
                 </AppText>
-                <AppText palette={A} variant="title" accessibilityRole="header" style={{ color: '#FFFFFF' }}>
+                <AppText palette={A} variant="title" accessibilityRole="header">
                   {t('learnHeroTitle')}
                 </AppText>
-                <AppText palette={A} variant="small" style={{ color: '#D9D9D9' }}>
+                <AppText palette={A} variant="small" tone="muted">
                   {t('learnHeroBody')}
                 </AppText>
               </View>
@@ -74,7 +74,7 @@ export default function LearnScreen() {
             {basicsCards.map((c) => (
               <Card key={c.key} tone="alt" style={{ flex: wide ? 1 : undefined }}>
                 <Row gap={spacing.sm} style={{ marginBottom: spacing.xs }}>
-                  <Ionicons name={c.icon} size={20} color={p.text} />
+                  <Ionicons name={c.icon} size={20} color={p.accent} />
                   <AppText variant="label">{c.label}</AppText>
                 </Row>
                 <LocalizedText value={c.value} variant="small" />
@@ -127,11 +127,13 @@ function PracticeCard({ ritual, width }: { ritual: RitualExplanation; width: `${
         padding: spacing.md,
         borderWidth: 1,
         borderColor: pressed ? p.borderStrong : p.border,
+        borderRadius: radius.lg,
+        borderCurve: 'continuous',
         backgroundColor: pressed ? p.surfaceAlt : p.surface,
       })}
     >
       <View
-        style={{ width: 76, height: 76, backgroundColor: A.background, alignItems: 'center', justifyContent: 'center', padding: ritual.id === 'yantra' ? 0 : 6 }}
+        style={{ width: 76, height: 76, borderRadius: radius.md, overflow: 'hidden', backgroundColor: A.background, alignItems: 'center', justifyContent: 'center', padding: ritual.id === 'yantra' ? 0 : 6 }}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
@@ -140,7 +142,7 @@ function PracticeCard({ ritual, width }: { ritual: RitualExplanation; width: `${
         ) : ritual.id === 'yantra' ? (
           <YantraArt id="lakshmi-yantra" showLabels={false} />
         ) : (
-          <Ionicons name="leaf-outline" size={28} color="#FFFFFF" />
+          <Ionicons name="leaf-outline" size={28} color={A.accent} />
         )}
       </View>
       <View style={{ flex: 1, gap: 2 }}>
@@ -157,10 +159,10 @@ function PracticeCard({ ritual, width }: { ritual: RitualExplanation; width: `${
         </View>
         {action && (
           <Row gap={6} style={{ marginTop: spacing.sm }}>
-            <AppText variant="small" weight="semibold">
+            <AppText variant="small" weight="semibold" tone="accent">
               {action}
             </AppText>
-            <Ionicons name="arrow-forward" size={16} color={p.text} />
+            <Ionicons name="arrow-forward" size={16} color={p.accent} />
           </Row>
         )}
       </View>

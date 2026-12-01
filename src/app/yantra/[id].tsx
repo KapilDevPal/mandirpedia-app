@@ -9,6 +9,7 @@ import { yantraArt } from '@/content/yantraArt';
 import { yantraArtwork, yantraDiagrams } from '@/content/yantraDiagrams';
 import { useT } from '@/i18n';
 import { useStore } from '@/state/store';
+import { shareYantra } from '@/services/share';
 import { spacing, usePalette } from '@/theme';
 
 /**
@@ -48,7 +49,10 @@ export default function YantraScreen() {
         options={{
           title: t('yantraTitle'),
           headerRight: () => (
-            <IconButton icon={isFav ? 'heart' : 'heart-outline'} active={isFav} label={isFav ? t('unfavourite') : t('favourite')} onPress={() => toggleFavourite(entry.id)} />
+            <Row gap={0}>
+              <IconButton icon="share-social-outline" color={p.accent} label={t('share')} onPress={() => shareYantra(lang, title)} />
+              <IconButton icon={isFav ? 'heart' : 'heart-outline'} active={isFav} label={isFav ? t('unfavourite') : t('favourite')} onPress={() => toggleFavourite(entry.id)} />
+            </Row>
           ),
         }}
       />

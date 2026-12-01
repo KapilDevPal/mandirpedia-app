@@ -12,6 +12,9 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useMemo } from 'react';
 import { useT } from '@/i18n';
+import { IconButton } from '@/components/ui';
+import { usePlayInAppUpdates } from '@/services/playUpdates';
+import { shareApp } from '@/services/share';
 import { UpdatesProvider } from '@/services/updates';
 import { useHydrated } from '@/state/store';
 import { fonts, usePalette } from '@/theme';
@@ -45,7 +48,8 @@ export default function RootLayout() {
 
 function ThemedStack() {
   const p = usePalette();
-  const { t } = useT();
+  const { t, lang } = useT();
+  usePlayInAppUpdates();
 
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(p.background).catch(() => {});
@@ -56,7 +60,7 @@ function ThemedStack() {
     return {
       ...base,
       dark: p.isDark,
-      colors: { ...base.colors, primary: p.accent, background: p.background, card: p.background, text: p.text, border: p.border, notification: p.accent },
+      colors: { ...base.colors, primary: p.accent, background: p.background, card: p.chrome, text: p.text, border: p.chromeBorder, notification: p.accent },
     };
   }, [p]);
 
@@ -65,9 +69,9 @@ function ThemedStack() {
       <StatusBar style={p.isDark ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: p.background },
-          headerTintColor: p.text,
-          headerTitleStyle: { fontFamily: fonts.ui.bold, color: p.text, fontSize: 15 },
+          headerStyle: { backgroundColor: p.chrome },
+          headerTintColor: p.accent,
+          headerTitleStyle: { fontFamily: fonts.ui.bold, color: p.text, fontSize: 16 },
           headerShadowVisible: false,
           headerBackTitle: t('back'),
           contentStyle: { backgroundColor: p.background },
@@ -79,7 +83,14 @@ function ThemedStack() {
         <Stack.Screen name="deity/[id]" options={{ title: '' }} />
         <Stack.Screen name="deities" options={{ title: t('allDeities') }} />
         <Stack.Screen name="favourites" options={{ title: t('favourites') }} />
-        <Stack.Screen name="explore" options={{ title: t('exploreTitle') }} />
+        <Stack.Screen name="book-puja" options={{ title: t('bookPuja') }} />
+        <Stack.Screen
+          name="explore"
+          options={{
+            title: t('exploreTitle'),
+            headerRight: () => <IconButton icon="share-social-outline" color={p.accent} label={t('shareApp')} onPress={() => shareApp(lang)} />,
+          }}
+        />
       </Stack>
     </ThemeProvider>
   );

@@ -170,11 +170,13 @@ export function EntryRow({ entry, subtitle, showCategory = true }: { entry: Entr
         backgroundColor: pressed ? p.surfaceAlt : p.surface,
         borderWidth: 1,
         borderColor: pressed ? p.borderStrong : p.border,
+        borderRadius: radius.md,
+        borderCurve: 'continuous',
         marginBottom: spacing.sm,
       })}
     >
-      <View style={{ width: 40, height: 40, borderWidth: 1, borderColor: p.border, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={iconForCategory(entry.category)} size={18} color={p.text} />
+      <View style={{ width: 40, height: 40, borderRadius: radius.pill, backgroundColor: p.accentSoft, alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name={iconForCategory(entry.category)} size={18} color={p.accent} />
       </View>
       <View style={{ flex: 1 }}>
         <AppText variant="subheading" weight="bold">
@@ -189,8 +191,8 @@ export function EntryRow({ entry, subtitle, showCategory = true }: { entry: Entr
           {subtitle ?? meta}
         </AppText>
       </View>
-      {isFav && <Ionicons name="heart" size={16} color={p.text} accessibilityLabel={translate(lang, 'favourites')} />}
-      <Ionicons name="arrow-forward" size={18} color={p.text} />
+      {isFav && <Ionicons name="heart" size={16} color={p.accent} accessibilityLabel={translate(lang, 'favourites')} />}
+      <Ionicons name="chevron-forward" size={18} color={p.gold} />
     </Pressable>
   );
 }

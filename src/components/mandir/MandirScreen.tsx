@@ -24,8 +24,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { deitiesById, deityLabel, entryHref, entryTitle, isRecitationCategory, relatedEntries, type Entry } from '@/content';
-import { FLOWERS, mandirDeities, pickL, priceOf, THALIS, todayInfo, type MandirDeity, type PujaMode } from '@/content/mandir';
+import { FLOWERS, flowerDef, mandirDeities, pickL, priceOf, THALIS, todayInfo, type MandirDeity, type PujaMode } from '@/content/mandir';
 import { useT } from '@/i18n';
+import { shareDeity } from '@/services/share';
 import { useAppUpdates } from '@/services/updates';
 import { useMandir, useTodaysFlowers, type MandirCounter } from '@/state/mandir';
 import { fonts } from '@/theme';
@@ -33,7 +34,7 @@ import { BellHotspot, RoundAction, type BellHandle } from './controls';
 import { DeityChitra } from './DeityChitra';
 import { CoinPop, FlowerRain, ShankhRipple, type Pop } from './effects';
 import { tapHaptic } from './haptic';
-import { DiyaIcon, ShankhIcon } from './icons';
+import { CalendarArt, DiyaArt, FlowerArt, MalaArt, OfferingArtView, PothiArt, ShankhArt } from './pujaArt';
 import { AartiThali, PujaPicker } from './puja';
 import { chitraRect, TEMPLE_BG, templeLayout } from './templeLayout';
 import { useMandirSounds } from './useMandirSounds';
@@ -359,7 +360,7 @@ export function MandirScreen() {
             {/* left: acts of puja */}
             <View style={[s.column, { left: 0, top: stage.h * 0.2 }]} pointerEvents="box-none">
               <RoundAction
-                icon={<DiyaIcon size={30} color="#FFFFFF" flameColor="#FFE08A" />}
+                icon={<DiyaArt size={44} />}
                 label={t('mandirAarti')}
                 active={aarti}
                 onPress={toggleAarti}
@@ -367,35 +368,36 @@ export function MandirScreen() {
                 chooseLabel={t('mandirPickThali')}
               />
               <RoundAction
-                icon={<MaterialCommunityIcons name="flower" size={26} color="#FFFFFF" />}
+                icon={<FlowerArt def={flowerDef(flowerKind)} size={38} />}
                 label={t('mandirFlowers')}
                 onPress={offerFlowers}
                 onChoose={() => setPicker('flower')}
                 chooseLabel={t('mandirPickFlower')}
               />
-              <RoundAction icon={<ShankhIcon size={28} />} label={t('mandirShankh')} onPress={blowShankh} />
-              <RoundAction icon={<MaterialCommunityIcons name="calendar-month" size={24} color="#FFFFFF" />} label={t('mandirToday')} onPress={showToday} />
+              <RoundAction icon={<ShankhArt size={42} />} label={t('mandirShankh')} onPress={blowShankh} />
+              <RoundAction icon={<CalendarArt size={38} />} label={t('mandirToday')} onPress={showToday} />
             </View>
 
             {/* right: this deity's offering, jap and prayers */}
             <View style={[s.column, { right: 0, top: stage.h * 0.2 }]} pointerEvents="box-none">
               <RoundAction
-                icon={<MaterialCommunityIcons name={deity.offering.icon} size={26} color="#FFFFFF" />}
+                icon={<OfferingArtView art={deity.offering.art} size={42} />}
                 label={pickL(deity.offering.label, lang)}
                 strongHaptic
                 onPress={(e) => earn(3, 'offerings', e)}
               />
-              <RoundAction icon={<MaterialCommunityIcons name="hands-pray" size={26} color="#FFFFFF" />} label={t('mandirJap')} onPress={() => router.navigate('/jap')} />
+              <RoundAction icon={<MalaArt size={42} />} label={t('mandirJap')} onPress={() => router.navigate('/jap')} />
+              <RoundAction icon={<PothiArt size={42} />} label={t('mandirPrayers')} onPress={() => router.push(`/deity/${deity.id}`)} />
               <RoundAction
-                icon={<MaterialCommunityIcons name="book-open-variant" size={24} color="#FFFFFF" />}
-                label={t('mandirPrayers')}
-                onPress={() => router.push(`/deity/${deity.id}`)}
+                icon={<Ionicons name="share-social" size={26} color="#A8174A" />}
+                label={t('share')}
+                onPress={() => shareDeity(lang, deityLabel(deity.id, lang))}
               />
             </View>
 
-            {/* read pill: this deity's chalisa or aarti */}
-            {reading && (
-              <View style={s.bottom} pointerEvents="box-none">
+            {/* bottom: this deity's chalisa or aarti, and online puja booking */}
+            <View style={s.bottom} pointerEvents="box-none">
+              {reading && (
                 <Pressable
                   onPress={() => {
                     tapHaptic();
@@ -413,8 +415,22 @@ export function MandirScreen() {
                   </Text>
                   <Ionicons name="chevron-forward" size={16} color="#A8174A" style={{ marginRight: 8 }} />
                 </Pressable>
-              </View>
-            )}
+              )}
+              <Pressable
+                onPress={() => {
+                  tapHaptic();
+                  router.push({ pathname: '/book-puja', params: { deity: deity.id } });
+                }}
+                style={({ pressed }) => [s.bookPill, pressed && { transform: [{ scale: 0.97 }] }]}
+                accessibilityRole="button"
+                accessibilityLabel={t('bookPujaFor', { deity: deityLabel(deity.id, lang) })}
+              >
+                <MaterialCommunityIcons name="hands-pray" size={17} color="#FFF4D6" />
+                <Text style={s.bookText} numberOfLines={1}>
+                  {t('bookPujaShort')}
+                </Text>
+              </Pressable>
+            </View>
           </>
         )}
       </View>
@@ -508,7 +524,24 @@ const s = StyleSheet.create({
   chipActive: { backgroundColor: '#A8174A', borderColor: '#A8174A' },
   chipText: { color: '#7A1F2B', fontFamily: fonts.ui.bold, fontSize: 13, lineHeight: 24 },
   column: { position: 'absolute', gap: 10 },
-  bottom: { position: 'absolute', left: 0, right: 0, bottom: 12, alignItems: 'center' },
+  bottom: { position: 'absolute', left: 8, right: 8, bottom: 12, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8 },
+  bookPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#A8174A',
+    borderWidth: 1.5,
+    borderColor: '#F3D27A',
+    borderRadius: 24,
+    paddingHorizontal: 14,
+    minHeight: 44,
+    shadowColor: '#000',
+    shadowOpacity: 0.35,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 6,
+  },
+  bookText: { color: '#FFF4D6', fontFamily: fonts.ui.bold, fontSize: 14, lineHeight: 24 },
   readPill: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -518,7 +551,8 @@ const s = StyleSheet.create({
     borderColor: '#E9C46A',
     borderRadius: 24,
     padding: 4,
-    maxWidth: '78%',
+    flexShrink: 1,
+    maxWidth: '62%',
     shadowColor: '#000',
     shadowOpacity: 0.35,
     shadowRadius: 8,

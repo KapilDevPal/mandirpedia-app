@@ -3,15 +3,17 @@ import { useEffect } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 import { artworkCredit, DeityArt } from '@/components/DeityArt';
 import { EntryRow, LabelledBlock, LocalizedText } from '@/components/content';
-import { AppText, Button, Card, Column, EmptyState, Notice, Screen, SectionTitle } from '@/components/ui';
+import { AppText, Button, Card, Column, EmptyState, IconButton, Notice, Screen, SectionTitle } from '@/components/ui';
 import { collection, deitiesById, deityLabel, deityIdsWithEntries, entries, loc, relatedEntries } from '@/content';
 import { useT } from '@/i18n';
+import { shareDeity } from '@/services/share';
 import { useStore } from '@/state/store';
-import { artworkPalette as A, spacing } from '@/theme';
+import { artworkPalette as A, spacing, usePalette } from '@/theme';
 
 export default function DeityScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, lang } = useT();
+  const p = usePalette();
   const { height } = useWindowDimensions();
   const profile = id ? deitiesById.get(id) : undefined;
   const bannerHeight = Math.round(Math.min(420, Math.max(260, height * 0.4)));
@@ -29,7 +31,12 @@ export default function DeityScreen() {
     const list = entries.filter((e) => e.deity_id === id);
     return (
       <Screen>
-        <Stack.Screen options={{ title: deityLabel(id, lang) }} />
+        <Stack.Screen
+          options={{
+            title: deityLabel(id, lang),
+            headerRight: () => <IconButton icon="share-social-outline" color={p.accent} label={t('share')} onPress={() => shareDeity(lang, deityLabel(id, lang))} />,
+          }}
+        />
         <AppText variant="title" accessibilityRole="header">
           {deityLabel(id, lang)}
         </AppText>
@@ -61,7 +68,7 @@ export default function DeityScreen() {
               {name}
             </AppText>
             {otherName && otherName !== name && (
-              <AppText palette={A} variant="subheading" style={{ color: '#FFFFFF' }}>
+              <AppText palette={A} variant="subheading" style={{ color: A.accent }}>
                 {otherName}
               </AppText>
             )}
@@ -69,7 +76,9 @@ export default function DeityScreen() {
         </DeityArt>
       }
     >
-      <Stack.Screen options={{ title: name }} />
+      <Stack.Screen
+        options={{ title: name, headerRight: () => <IconButton icon="share-social-outline" color={p.accent} label={t('share')} onPress={() => shareDeity(lang, name)} /> }}
+      />
 
       {profile.who && (
         <Card tone="accent" style={{ marginTop: spacing.sm }}>
@@ -78,6 +87,13 @@ export default function DeityScreen() {
           </LabelledBlock>
         </Card>
       )}
+
+      <Button
+        icon="logo-whatsapp"
+        label={t('bookPujaFor', { deity: name })}
+        onPress={() => router.push({ pathname: '/book-puja', params: { deity: profile.id } })}
+        style={{ marginTop: spacing.lg }}
+      />
 
       <View style={{ marginTop: spacing.lg, gap: spacing.lg }}>
         {sections.map((s) => (
