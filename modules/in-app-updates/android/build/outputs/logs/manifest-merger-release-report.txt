@@ -1,0 +1,14 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/main/AndroidManifest.xml:1:1-2:12
+INJECTED from /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/main/AndroidManifest.xml:1:1-2:12
+	package
+		INJECTED from /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/main/AndroidManifest.xml
+uses-sdk
+INJECTED from /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/main/AndroidManifest.xml
+INJECTED from /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/main/AndroidManifest.xml

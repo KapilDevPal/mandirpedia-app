@@ -1,0 +1,9 @@
+expo.modules.inappupdates.in-app-updates-pngs-0 /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/build/generated/res/pngs/release
+expo.modules.inappupdates.in-app-updates-updated_navigation_xml-1 /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/build/generated/updated_navigation_xml/release
+expo.modules.inappupdates.in-app-updates-mergeReleaseResources-2 /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/build/intermediates/incremental/release/mergeReleaseResources/merged.dir
+expo.modules.inappupdates.in-app-updates-mergeReleaseResources-3 /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/build/intermediates/incremental/release/mergeReleaseResources/stripped.dir
+expo.modules.inappupdates.in-app-updates-release-4 /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/build/intermediates/merged_res/release/mergeReleaseResources
+expo.modules.inappupdates.in-app-updates-release-5 /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/build/intermediates/packaged_res/release/packageReleaseResources
+expo.modules.inappupdates.in-app-updates-main-6 /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/main/res
+expo.modules.inappupdates.in-app-updates-release-7 /media/kapil-dev-pal/7a280d65-6fba-42c4-8b08-ad8764f0ddaf1/school/mandirpeed_app/modules/in-app-updates/android/src/release/res
+gradleHome-0 /home/kapil-dev-pal/.gradle
