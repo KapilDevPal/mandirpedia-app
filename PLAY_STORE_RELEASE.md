@@ -137,14 +137,14 @@ Explanations describe traditional beliefs; customs vary by family, region and tr
 
 | Asset | Play requirement | File | Status |
 |---|---|---|---|
-| App icon | 512 × 512 PNG, 32-bit, max 1 MB | `icon-512.png` | Ready (saffron flag) |
-| Feature graphic | 1024 × 500 JPG or 24-bit PNG, no transparency | `feature-graphic-1024x500.png` | Ready (saffron flag) |
-| Phone screenshots | 2 to 8; each side 320 to 3840 px; long side at most 2× the short side | `phone/01 … 07` (1320 × 2640) | Ready. Upload all 7 in order. |
+| App icon | 512 × 512 PNG, 32-bit, max 1 MB | `icon-512.png` | Ready (kumkum background, saffron flag) |
+| Feature graphic | 1024 × 500 JPG or 24-bit PNG, no transparency | `feature-graphic-1024x500.png` | Ready (kumkum, matches icon) |
+| Phone screenshots | 2 to 8; each side 320 to 3840 px; long side at most 2× the short side | `phone/01 … 08` (1320 × 2640) | Ready. Upload all 8 in order. |
 | 7-inch tablet screenshots | Up to 8, same size rules | `tablet/01 … 08` (2064 × 2752) | Ready. Use the same files for both tablet sizes. |
 | 10-inch tablet screenshots | Up to 8, same size rules | `tablet/01 … 08` | Ready |
 | Promo video | Optional YouTube URL | — | Skip |
 
-The iPhone screenshots in `store/screenshots/iphone-6.9` are **2.17:1**, so Play would reject them. The copies in `phone/` are the same images cropped at the bottom to exactly 2:1. To be featured in Play's recommendations, an app needs at least 4 phone screenshots of 1080 px or more; this set qualifies.
+The phone and tablet sets show the temple-theme UI (version 1.0.2), each slide on its own background colour: saffron, maroon, kumkum, teal, indigo, gold, green and purple. They are exactly 2:1 (phone) and 3:4 (tablet). To be featured in Play's recommendations, an app needs at least 4 phone screenshots of 1080 px or more; this set qualifies.
 
 ### Category and contact details (Store settings)
 
@@ -342,7 +342,7 @@ After 14 days, **Dashboard > Apply for production** becomes available. Google as
 - [ ] Content rights and proofreading cleared
 - [ ] Privacy policy and support page live
 - [ ] `.aab` built with EAS and uploaded to internal testing by hand
-- [ ] Store listing: name, short and full description, icon, feature graphic, 7 phone and 8 tablet screenshots
+- [ ] Store listing: name, short and full description, icon, feature graphic, 8 phone and 8 tablet screenshots
 - [ ] Category, tags and contact email set
 - [ ] App content: privacy policy, app access, ads, content rating, target audience, data safety, advertising ID, government, financial, health and news declarations
 - [ ] Closed test running 14 days with 12+ opted-in testers

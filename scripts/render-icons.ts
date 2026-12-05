@@ -16,6 +16,10 @@ const work = mkdtempSync(join(tmpdir(), 'mandirpedia-icons-'));
 
 /** Kesari (saffron) for the temple flag. */
 const SAFFRON = '#FF9933';
+/** Kumkum (the app's accent) behind the mark on every app icon. */
+const ICON_BG = '#A8174A';
+/** Temple-wall cream for the mark on the coloured icon. */
+const ICON_INK = '#FFF4DC';
 
 type Part = 'all' | 'body' | 'flag';
 
@@ -74,16 +78,17 @@ function renderTransparent(name: string, scale: number, ink: string, { size = 10
   console.log('wrote', out);
 }
 
-// iOS / store icon: opaque black square (App Store rejects transparency), mark at ~64%, saffron flag.
-render(join(assets, 'icon.png'), svg({ scale: 0.64, dy: -1, flag: SAFFRON }), 1024, false);
+const icon = { background: ICON_BG, ink: ICON_INK, flag: SAFFRON };
+// iOS / store icon: opaque kumkum square (App Store rejects transparency), mark at ~64%, saffron flag.
+render(join(assets, 'icon.png'), svg({ scale: 0.64, dy: -1, ...icon }), 1024, false);
 // Google Play store listing icon: 512 x 512, 32-bit PNG.
-render(join(root, 'store', 'google-play', 'icon-512.png'), svg({ scale: 0.64, dy: -1, flag: SAFFRON }), 512, false);
+render(join(root, 'store', 'google-play', 'icon-512.png'), svg({ scale: 0.64, dy: -1, ...icon }), 512, false);
 // Android adaptive layers: content must sit inside the central 66% safe zone.
-renderTransparent('android-icon-foreground', 0.5, '#FFFFFF', { flag: SAFFRON });
-render(join(assets, 'android-icon-background.png'), `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#000000"/></svg>`, 1024);
+renderTransparent('android-icon-foreground', 0.5, ICON_INK, { flag: SAFFRON });
+render(join(assets, 'android-icon-background.png'), `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="${ICON_BG}"/></svg>`, 1024, false);
 // Themed (monochrome) icon: Android tints it with one colour, so the flag stays the same ink.
 renderTransparent('android-icon-monochrome', 0.5, '#FFFFFF');
 // Splash marks: black on the light (default) splash, white on the dark splash; saffron flag on both.
 renderTransparent('splash-icon', 0.9, '#000000', { flag: SAFFRON });
 renderTransparent('splash-icon-dark', 0.9, '#FFFFFF', { flag: SAFFRON });
-render(join(assets, 'favicon.png'), svg({ scale: 0.8, flag: SAFFRON }), 48, false);
+render(join(assets, 'favicon.png'), svg({ scale: 0.8, ...icon }), 48, false);
